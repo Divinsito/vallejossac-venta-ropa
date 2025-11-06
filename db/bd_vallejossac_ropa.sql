@@ -4,10 +4,6 @@
 CREATE DATABASE IF NOT EXISTS bd_venta_ropa;
 USE bd_venta_ropa;
 
--- ========================================
--- TABLAS
--- ========================================
-
 -- 1. Categorias
 CREATE TABLE IF NOT EXISTS categorias (
     id_categoria INT AUTO_INCREMENT PRIMARY KEY,
@@ -63,7 +59,7 @@ CREATE TABLE IF NOT EXISTS inventario (
 -- 6. Clientes
 CREATE TABLE IF NOT EXISTS clientes (
     id_cliente INT AUTO_INCREMENT PRIMARY KEY,
-    codigo_cliente CHAR(6) NOT NULL,
+    codigo_cliente CHAR(6) NOT NULL UNIQUE,
     nombre VARCHAR(100) NOT NULL,
     apellido VARCHAR(100),
     dni VARCHAR(20),
@@ -76,13 +72,13 @@ CREATE TABLE IF NOT EXISTS clientes (
 -- 7. Pedidos
 CREATE TABLE IF NOT EXISTS pedidos (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
-    codigo_pedido CHAR(6) NOT NULL,
-    id_cliente INT NOT NULL,
+    codigo_pedido CHAR(6) NOT NULL UNIQUE,
+    codigo_cliente CHAR(6) NOT NULL,
     fecha_pedido DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     estado ENUM('PENDIENTE','ENVIADO','ENTREGADO','CANCELADO') DEFAULT 'PENDIENTE',
     metodo_pago ENUM('EFECTIVO','TARJETA','TRANSFERENCIA') DEFAULT 'EFECTIVO',
     total DECIMAL(10,2) NOT NULL,
-    FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
+    FOREIGN KEY (codigo_cliente) REFERENCES clientes(codigo_cliente)
 );
 
 -- 8. Detalle de Pedidos
@@ -99,10 +95,6 @@ CREATE TABLE IF NOT EXISTS detalle_pedido (
     FOREIGN KEY (id_producto) REFERENCES productos(id_producto),
     FOREIGN KEY (id_talla) REFERENCES tallas(id_talla)
 );
-
--- ========================================
--- INSERTAR DATOS DE EJEMPLO
--- ========================================
 
 -- Categorias
 INSERT INTO categorias (codigo_categoria, nombre_categoria, descripcion) VALUES
@@ -175,17 +167,17 @@ INSERT INTO clientes (codigo_cliente, nombre, apellido, dni, email, telefono, di
 ('CL0010', 'Laura', 'Castillo', '44556677', 'laura@mail.com', '987654330', 'Calle Verano 33');
 
 -- Pedidos
-INSERT INTO pedidos (codigo_pedido, id_cliente, estado, metodo_pago, total) VALUES
-('PD0001', 1, 'PENDIENTE', 'EFECTIVO', 100.00),
-('PD0002', 2, 'ENVIADO', 'TARJETA', 150.00),
-('PD0003', 3, 'ENTREGADO', 'TRANSFERENCIA', 200.00),
-('PD0004', 4, 'PENDIENTE', 'EFECTIVO', 80.00),
-('PD0005', 5, 'CANCELADO', 'TARJETA', 120.00),
-('PD0006', 6, 'ENVIADO', 'TRANSFERENCIA', 60.00),
-('PD0007', 7, 'ENTREGADO', 'EFECTIVO', 180.00),
-('PD0008', 8, 'PENDIENTE', 'TARJETA', 220.00),
-('PD0009', 9, 'ENVIADO', 'TRANSFERENCIA', 90.00),
-('PD0010', 10, 'ENTREGADO', 'EFECTIVO', 140.00);
+INSERT INTO pedidos (codigo_pedido, codigo_cliente, estado, metodo_pago, total) VALUES
+('PD0001', 'CL0001', 'PENDIENTE', 'EFECTIVO', 100.00),
+('PD0002', 'CL0002', 'ENVIADO', 'TARJETA', 150.00),
+('PD0003', 'CL0003', 'ENTREGADO', 'TRANSFERENCIA', 200.00),
+('PD0004', 'CL0004', 'PENDIENTE', 'EFECTIVO', 80.00),
+('PD0005', 'CL0005', 'CANCELADO', 'TARJETA', 120.00),
+('PD0006', 'CL0006', 'ENVIADO', 'TRANSFERENCIA', 60.00),
+('PD0007', 'CL0007', 'ENTREGADO', 'EFECTIVO', 180.00),
+('PD0008', 'CL0008', 'PENDIENTE', 'TARJETA', 220.00),
+('PD0009', 'CL0009', 'ENVIADO', 'TRANSFERENCIA', 90.00),
+('PD0010', 'CL0010', 'ENTREGADO', 'EFECTIVO', 140.00);
 
 -- Detalle de pedidos
 INSERT INTO detalle_pedido (codigo_detalle, id_pedido, id_producto, id_talla, cantidad, precio_unitario, subtotal) VALUES
@@ -200,9 +192,23 @@ INSERT INTO detalle_pedido (codigo_detalle, id_pedido, id_producto, id_talla, ca
 ('DP0009', 8, 9, 1, 2, 18.00, 36.00),
 ('DP0010', 9, 10, 1, 5, 8.00, 40.00);
 
--- ========================================
--- PROCEDIMIENTOS ALMACENADOS
--- ========================================
+-- INVENTARIO
+DROP PROCEDURE IF EXISTS sp_listar_inventario;
+DELIMITER $$
+CREATE PROCEDURE sp_listar_inventario()
+BEGIN
+    SELECT 
+        i.id_inventario,
+        i.codigo_inventario,
+        p.nombre_producto AS producto,
+        t.nombre_talla AS talla,
+        i.cantidad
+    FROM inventario i
+    LEFT JOIN productos p ON i.id_producto = p.id_producto
+    LEFT JOIN tallas t ON i.id_talla = t.id_talla
+    ORDER BY i.id_inventario;
+END $$
+DELIMITER ;
 
 -- Reporte stock bajo
 DROP PROCEDURE IF EXISTS sp_reporte_stock_bajo;
@@ -223,24 +229,24 @@ BEGIN
 END $$
 DELIMITER ;
 
--- Reporte pedidos pendientes
-DROP PROCEDURE IF EXISTS sp_reporte_pedidos_pendientes;
+-- PRODUCTOS
+DROP PROCEDURE IF EXISTS sp_listar_productos;
 DELIMITER $$
-CREATE PROCEDURE sp_reporte_pedidos_pendientes()
+CREATE PROCEDURE sp_listar_productos()
 BEGIN
     SELECT 
-        p.codigo_pedido,
-        p.fecha_pedido, 
-        c.codigo_cliente,
-        c.nombre, 
-        c.apellido,
-        c.direccion,
-        p.total
-    FROM pedidos p
-    JOIN clientes c ON p.id_cliente = c.id_cliente
-    WHERE p.estado = 'PENDIENTE'
-    ORDER BY p.fecha_pedido ASC
-    LIMIT 10;
+        p.id_producto,
+        p.codigo_producto,
+        p.nombre_producto,
+        p.descripcion,
+        p.referencia,
+        p.precio_costo,
+        p.precio_venta,
+        c.nombre_categoria AS categoria,
+        pr.nombre_proveedor AS proveedor
+    FROM productos p
+    LEFT JOIN categorias c ON p.id_categoria = c.id_categoria
+    LEFT JOIN proveedores pr ON p.id_proveedor = pr.id_proveedor;
 END $$
 DELIMITER ;
 
@@ -283,53 +289,7 @@ BEGIN
 END $$
 DELIMITER ;
 
--- Reporte top clientes
-DROP PROCEDURE IF EXISTS sp_reporte_top_clientes;
-DELIMITER $$
-CREATE PROCEDURE sp_reporte_top_clientes(IN p_limite INT)
-BEGIN
-    SELECT 
-        c.codigo_cliente,
-        c.nombre, 
-        c.apellido, 
-        c.email,
-        COUNT(p.id_pedido) AS numero_de_compras,
-        SUM(p.total) AS gasto_total
-    FROM pedidos p
-    JOIN clientes c ON p.id_cliente = c.id_cliente
-    WHERE p.estado = 'ENTREGADO'
-    GROUP BY c.id_cliente, c.codigo_cliente, c.nombre, c.apellido, c.email
-    ORDER BY gasto_total DESC
-    LIMIT p_limite;
-END $$
-DELIMITER ;
-
--- Detalle de pedidos
-DROP PROCEDURE IF EXISTS sp_listar_detalle_pedidos;
-DELIMITER $$
-CREATE PROCEDURE sp_listar_detalle_pedidos()
-BEGIN
-    SELECT 
-        dp.codigo_detalle,
-        p.codigo_pedido,
-        pr.nombre_producto AS producto,
-        t.nombre_talla AS talla,
-        dp.cantidad,
-        dp.precio_unitario,
-        dp.subtotal
-    FROM detalle_pedido dp
-    INNER JOIN pedidos p ON dp.id_pedido = p.id_pedido
-    INNER JOIN productos pr ON dp.id_producto = pr.id_producto
-    LEFT JOIN tallas t ON dp.id_talla = t.id_talla;
-END $$
-DELIMITER ;
-
-
 -- Cliente
-
-select * from clientes;
-
--- Mostrar cliente por código
 DROP PROCEDURE IF EXISTS sp_mostrar_cliente_por_codigo;
 DELIMITER $$
 CREATE PROCEDURE sp_mostrar_cliente_por_codigo(IN cod_cli CHAR(6))
@@ -384,15 +344,6 @@ BEGIN
 END $$
 DELIMITER ;
 
--- Borrar cliente
-DROP PROCEDURE IF EXISTS sp_borrar_cliente;
-DELIMITER $$
-CREATE PROCEDURE sp_borrar_cliente(IN p_cod_cli CHAR(6))
-BEGIN
-    DELETE FROM clientes WHERE codigo_cliente = p_cod_cli;
-END $$
-DELIMITER ;
-
 -- Actualizar cliente
 DROP PROCEDURE IF EXISTS sp_actualizar_cliente;
 DELIMITER $$
@@ -419,6 +370,141 @@ BEGIN
 END $$
 DELIMITER ;
 
--- ========================================
--- FIN DEL SCRIPT
--- ========================================
+-- Borrar cliente
+DROP PROCEDURE IF EXISTS sp_borrar_cliente;
+DELIMITER $$
+CREATE PROCEDURE sp_borrar_cliente(IN p_cod_cli CHAR(6))
+BEGIN
+    DELETE FROM clientes WHERE codigo_cliente = p_cod_cli;
+END $$
+DELIMITER ;
+
+-- Filtrar cliente
+DROP PROCEDURE IF EXISTS sp_filtrar_por_cliente;
+DELIMITER $$
+CREATE PROCEDURE sp_filtrar_por_cliente(IN valor VARCHAR(40))
+BEGIN
+    SELECT * FROM clientes
+    WHERE codigo_cliente LIKE CONCAT('%', valor, '%')
+       OR nombre LIKE CONCAT('%', valor, '%')
+       OR apellido LIKE CONCAT('%', valor, '%')
+       OR dni LIKE CONCAT('%', valor, '%')
+       OR email LIKE CONCAT('%', valor, '%')
+       OR telefono LIKE CONCAT('%', valor, '%')
+       OR direccion LIKE CONCAT('%', valor, '%')
+       OR DATE_FORMAT(fecha_registro, '%Y-%m-%d') LIKE CONCAT('%', valor, '%');
+END $$
+DELIMITER ;
+
+-- Listar pedidos
+DROP PROCEDURE IF EXISTS sp_listar_pedidos;
+DELIMITER $$
+CREATE PROCEDURE sp_listar_pedidos()
+BEGIN
+    SELECT 
+        p.*,
+        c.codigo_cliente,
+        CONCAT(c.nombre, ' ', c.apellido) AS nombre_cliente
+    FROM pedidos p
+    INNER JOIN clientes c ON p.codigo_cliente = c.codigo_cliente
+    ORDER BY p.fecha_pedido DESC;
+END $$
+DELIMITER ;
+
+-- Mostrar pedido por código
+DROP PROCEDURE IF EXISTS sp_mostrar_pedido_por_codigo;
+DELIMITER $$
+CREATE PROCEDURE sp_mostrar_pedido_por_codigo(IN cod_ped CHAR(6))
+BEGIN
+    SELECT 
+        p.*,
+        c.codigo_cliente,
+        CONCAT(c.nombre, ' ', c.apellido) AS nombre_cliente
+    FROM pedidos p
+    INNER JOIN clientes c ON p.codigo_cliente = c.codigo_cliente
+    WHERE p.codigo_pedido = cod_ped;
+END $$
+DELIMITER ;
+
+-- Registrar pedido
+DROP PROCEDURE IF EXISTS sp_registrar_pedido;
+DELIMITER $$
+CREATE PROCEDURE sp_registrar_pedido(
+    IN cod_ped CHAR(6),
+    IN cod_cli CHAR(6),
+    IN fecha DATETIME,
+    IN estado ENUM('PENDIENTE','ENVIADO','ENTREGADO','CANCELADO'),
+    IN metodo ENUM('EFECTIVO','TARJETA','TRANSFERENCIA'),
+    IN total DECIMAL(10,2)
+)
+BEGIN
+    INSERT INTO pedidos(codigo_pedido, codigo_cliente, fecha_pedido, estado, metodo_pago, total)
+    VALUES (cod_ped, cod_cli, fecha, estado, metodo, total);
+END $$
+DELIMITER ;
+
+-- Actualizar pedido
+DROP PROCEDURE IF EXISTS sp_actualizar_pedido;
+DELIMITER $$
+CREATE PROCEDURE sp_actualizar_pedido(
+    IN cod_ped CHAR(6),
+    IN cod_cli CHAR(6),
+    IN fecha DATETIME,
+    IN estado ENUM('PENDIENTE','ENVIADO','ENTREGADO','CANCELADO'),
+    IN metodo ENUM('EFECTIVO','TARJETA','TRANSFERENCIA'),
+    IN total DECIMAL(10,2)
+)
+BEGIN
+    UPDATE pedidos
+    SET codigo_cliente = cod_cli,
+        fecha_pedido = fecha,
+        estado = estado,
+        metodo_pago = metodo,
+        total = total
+    WHERE codigo_pedido = cod_ped;
+END $$
+DELIMITER ;
+
+-- Borrar pedido
+DROP PROCEDURE IF EXISTS sp_borrar_pedido;
+DELIMITER $$
+CREATE PROCEDURE sp_borrar_pedido(IN cod_ped CHAR(6))
+BEGIN
+    DELETE FROM pedidos WHERE codigo_pedido = cod_ped;
+END $$
+DELIMITER ;
+
+-- Filtrar pedidos
+DROP PROCEDURE IF EXISTS sp_filtrar_pedido_por_codigo;
+DELIMITER $$
+CREATE PROCEDURE sp_filtrar_pedido_por_codigo(IN valor VARCHAR(100))
+BEGIN
+    SELECT 
+        p.id_pedido,
+        p.codigo_pedido,
+        p.codigo_cliente,
+        CONCAT(c.nombre, ' ', c.apellido) AS nombre_cliente,
+        p.fecha_pedido,
+        p.estado,
+        p.metodo_pago,
+        p.total
+    FROM pedidos p
+    INNER JOIN clientes c ON p.codigo_cliente = c.codigo_cliente
+    WHERE valor IS NULL
+          OR valor = ''
+          OR p.id_pedido LIKE CONCAT('%', valor, '%')
+          OR p.codigo_pedido LIKE CONCAT('%', valor, '%')
+          OR p.codigo_cliente LIKE CONCAT('%', valor, '%')
+          OR CONCAT(c.nombre, ' ', c.apellido) LIKE CONCAT('%', valor, '%')
+          OR p.fecha_pedido LIKE CONCAT('%', valor, '%')
+          OR p.estado LIKE CONCAT('%', valor, '%')
+          OR p.metodo_pago LIKE CONCAT('%', valor, '%')
+          OR p.total LIKE CONCAT('%', valor, '%')
+    ORDER BY p.fecha_pedido DESC;
+END $$
+DELIMITER ;
+
+
+
+
+
