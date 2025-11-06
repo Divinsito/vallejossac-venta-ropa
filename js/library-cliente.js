@@ -52,9 +52,11 @@ $(function () {
         e.preventDefault();
         let codcli = $(this).closest(".reg_cliente").find(".codcli").text().trim();
         let nombre = $(this).closest(".reg_cliente").find(".nombre").text().trim();
+        let apellido = $(this).closest(".reg_cliente").find("td:eq(3)").text().trim();
 
         $("#md_borrar .lbl_codcli").text(codcli);
         $("#md_borrar .lbl_nombre").text(nombre);
+        $("#md_borrar .lbl_apellido").text(apellido);
         $("#md_borrar .btn_borrar").attr("href", "../../controller/ctr_cliente.php?codcli=" + codcli);
 
         $("#md_borrar").modal("show");

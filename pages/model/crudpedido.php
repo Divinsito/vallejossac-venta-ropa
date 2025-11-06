@@ -131,30 +131,33 @@ class CRUDPedido extends Conexion
             if ($snt->rowCount() > 0) {
                 echo "<table class='table table-hover table-sm table-striped'>";
                 echo "<thead><tr>";
+                echo "<th>#</th>";
                 echo "<th>Código</th>";
                 echo "<th>Cliente</th>";
+                echo "<th>Fecha</th>";
                 echo "<th>Estado</th>";
-                echo "<th class='text-center'>Acciones</th>";
+                echo "<th>Método Pago</th>";
+                echo "<th>Total</th>";
                 echo "</tr></thead><tbody>";
 
                 foreach ($arr_ped as $ped) {
                     echo "<tr class='reg_pedido'>";
+                    echo "<td>{$ped->id_pedido}</td>";
                     echo "<td class='codped'>{$ped->codigo_pedido}</td>";
                     echo "<td>{$ped->nombre_cliente}</td>";
+                    echo "<td>" . date('d/m/Y H:i', strtotime($ped->fecha_pedido)) . "</td>";
                     echo "<td>{$ped->estado}</td>";
-                    echo "<td class='text-center'>";
-                    echo "<a href='#' class='btn btn-dark btn-sm me-1 btn_mostrar'><i class='fas fa-eye'></i></a>";
-                    echo "<a href='#' class='btn btn-primary btn-sm me-1 btn_actualizar'><i class='fas fa-edit'></i></a>";
-                    echo "<a href='#' class='btn btn-danger btn-sm btn_borrar'><i class='fas fa-trash'></i></a>";
-                    echo "</td></tr>";
+                    echo "<td>{$ped->metodo_pago}</td>";
+                    echo "<td>S/ " . number_format($ped->total, 2) . "</td>";
+                    echo "</tr>";
                 }
                 echo "</tbody></table>";
             } else {
-                echo "<div class='alert alert-warning'>No se encontraron resultados.</div>";
+                echo "<div class='alert alert-warning'>No se encontraron pedidos con el código: " . htmlspecialchars($valor) . "</div>";
             }
             $cn = null;
         } catch (PDOException $ex) {
-            echo "<div class='alert alert-danger'>Error: " . $ex->getMessage() . "</div>";
+            echo "<div class='alert alert-danger'>Error: " . htmlspecialchars($ex->getMessage()) . "</div>";
         }
     }
 }

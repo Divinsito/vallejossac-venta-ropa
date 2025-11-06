@@ -102,6 +102,7 @@ $rs = $crud_ped->ListarPedido();
                 <div class="modal-body text-center">
                     <h5>¿Seguro de borrar este pedido?</h5>
                     <p><strong>Código:</strong> <span class="lbl_codped"></span></p>
+                    <p><strong>Cliente:</strong> <span class="lbl_cliente"></span></p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>

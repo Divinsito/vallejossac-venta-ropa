@@ -103,7 +103,8 @@ $rs = $crud_cli->ListarCliente();
                 <div class="modal-body text-center">
                     <h5>¿Seguro de borrar este cliente?</h5>
                     <p><strong>Código:</strong> <span class="lbl_codcli"></span><br>
-                        <strong>Nombre:</strong> <span class="lbl_nombre"></span>
+                        <strong>Nombre:</strong> <span class="lbl_nombre"></span> <br>
+                        <strong>Apellido:</strong> <span class="lbl_apellido"></span>
                     </p>
                 </div>
                 <div class="modal-footer">

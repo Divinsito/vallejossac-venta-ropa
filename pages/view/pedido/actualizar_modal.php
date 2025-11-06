@@ -19,12 +19,12 @@ if ($cod_ped) {
                 <div class="mb-3">
                     <label for="sel_cliente" class="form-label">Cliente:</label>
                     <select id="sel_cliente" name="sel_cliente" class="form-control" required>
-                        <?php 
+                        <?php
                         $crud_cli = new CRUDCliente();
                         $clientes = $crud_cli->ListarCliente();
-                        foreach ($clientes as $cli): 
+                        foreach ($clientes as $cli):
                         ?>
-                            <option value="<?= $cli->codigo_cliente ?>" 
+                            <option value="<?= $cli->codigo_cliente ?>"
                                 <?= ($cli->codigo_cliente == $pedido->codigo_cliente) ? 'selected' : '' ?>>
                                 <?= $cli->nombre . ' ' . $cli->apellido ?>
                             </option>
@@ -33,8 +33,8 @@ if ($cod_ped) {
                 </div>
                 <div class="mb-3">
                     <label for="txt_fecha_ped" class="form-label">Fecha:</label>
-                    <input type="datetime-local" id="txt_fecha_ped" name="txt_fecha_ped" 
-                           class="form-control" value="<?= date('Y-m-d\TH:i', strtotime($pedido->fecha_pedido)) ?>" required>
+                    <input type="datetime-local" id="txt_fecha_ped" name="txt_fecha_ped"
+                        class="form-control" value="<?= date('Y-m-d\TH:i', strtotime($pedido->fecha_pedido)) ?>" required>
                 </div>
                 <div class="mb-3">
                     <label for="sel_estado" class="form-label">Estado:</label>
@@ -57,8 +57,8 @@ if ($cod_ped) {
                 </div>
                 <div class="mb-3">
                     <label for="txt_total" class="form-label">Total:</label>
-                    <input type="number" step="0.01" id="txt_total" name="txt_total" 
-                           class="form-control" value="<?= $pedido->total ?>" required>
+                    <input type="number" step="0.01" id="txt_total" name="txt_total"
+                        class="form-control" value="<?= $pedido->total ?>" required>
                 </div>
             </div>
         </div>

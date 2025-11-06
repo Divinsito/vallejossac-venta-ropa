@@ -44,7 +44,9 @@ $(function () {
     $(".reg_pedido .btn_borrar").click(function (e) {
         e.preventDefault();
         let codped = $(this).closest(".reg_pedido").find(".codped").text().trim();
+        let cliente = $(this).closest(".reg_pedido").find("td:eq(2)").text().trim();
         $("#md_borrar .lbl_codped").text(codped);
+        $("#md_borrar .lbl_cliente").text(cliente);
         $("#md_borrar .btn_borrar").attr("href", "../../controller/ctr_pedido.php?codped=" + codped);
         $("#md_borrar").modal("show");
     });
@@ -79,17 +81,19 @@ $(function () {
     });
 
     // Filtrar Pedido
-    $(".btn-filtrar").click(function (e) {
+    $("#btn_filtrar_pedido").click(function (e) {
         e.preventDefault();
         let valor = $("#txt_valor").val().trim();
         if (valor != "") {
             $.post("../../controller/ctr_pedido.php", { valor: valor }, function (rpta) {
-                $("#tabla").html(rpta);
+                $("#tabla_resultados").html(rpta);
             });
         } else {
-            $("#tabla").html("");
+            $("#tabla_resultados").html("");
             alert("Escriba un valor para filtrar...");
             $("#txt_valor").focus();
         }
     });
+
+
 });

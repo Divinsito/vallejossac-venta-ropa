@@ -2,7 +2,7 @@
 <html lang="es">
     
     <?php
-        // Elaborado por Rojas Alonso
+        
         $route = "../../../";
         $title = "Listado de Categorias";
 
@@ -36,8 +36,8 @@
 
                             foreach ($rs as $cat){
                                 $i++;
-                            
                             ?>
+                            <tr>
                             <tr>
                                 <td><?=$i?></td>
                                 <td><?=$cat->codigo_categoria?></td>
@@ -56,7 +56,7 @@
             include("../../template/footer.php");
         ?>
     </div>
-    
+  
 </body>
 
 </html>
