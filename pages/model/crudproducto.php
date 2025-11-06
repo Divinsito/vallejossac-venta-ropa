@@ -8,7 +8,7 @@ class CRUDProducto extends Conexion
 
         $cn = $this->Conectar();
 
-        $cad_sql = "select * from productos";
+        $cad_sql = "CALL sp_listar_productos()";
 
         $snt = $cn->prepare($cad_sql);
 

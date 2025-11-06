@@ -21,32 +21,34 @@
         <section>
             <article>
                 <div class="row justify-content-center">
-                    <div class="col-md-6">
-                        <table class="table">
-                            <tr>
-                                <th>Núm.</th>
-                                <th>Código</th>
-                                <th>id_producto</th>
-                                <th>id_talla</th>
-                                <th>cantidad</th>
-                            </tr>
+                    <div class="col-md-8">
+                        <table class="table table-hover table-sm table-striped">
+                            <thead>
+                                <tr class="table">
+                                    <th>Num.</th>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Talla</th>
+                                    <th>Cantidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                             <?php
                             $i = 0;
-
                             foreach ($rs as $inv){
                                 $i++;
-                            
                             ?>
-                            <tr>
+                            <tr class="reg_inventario">
                                 <td><?=$i?></td>
-                                <td><?=$inv->codigo_inventario?></td>
-                                <td><?=$inv->id_producto?></td>
-                                <td><?=$inv->id_talla?></td>
+                                <td class="codinv"><?=$inv->codigo_inventario?></td>
+                                <td><?=$inv->producto?></td>
+                                <td><?=$inv->talla?></td>
                                 <td><?=$inv->cantidad?></td>
                             </tr>
                             <?php
                                 }
                             ?>
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -56,7 +58,5 @@
             include("../../template/footer.php");
         ?>
     </div>
-    
 </body>
-
 </html>

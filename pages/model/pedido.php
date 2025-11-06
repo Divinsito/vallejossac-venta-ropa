@@ -27,7 +27,6 @@ class Pedido
         $this->fecha_registro = $fecha_registro;
     }
 
-    // Getters
     public function getCodigoPedido()
     {
         return $this->codigo_pedido;
@@ -57,7 +56,6 @@ class Pedido
         return $this->fecha_registro;
     }
 
-    // Setters
     public function setCodigoPedido($codigo_pedido)
     {
         $this->codigo_pedido = $codigo_pedido;

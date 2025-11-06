@@ -33,7 +33,7 @@ $rs = $crud_cli->ListarCliente();
                                 <a href="#" class="btn btn-success btn-sm text-white py-1 px-2 btn_registrar_modal">
                                     <i class="fas fa-plus-circle"></i> Registrar
                                 </a>
-                                <a href="#" class="btn btn-secondary btn-sm btn_consultar">
+                                <a href="#" class="btn btn-secondary btn-sm btn_consultar-client">
                                     <i class="fas fa-search"></i> Consultar
                                 </a>
                             </div>

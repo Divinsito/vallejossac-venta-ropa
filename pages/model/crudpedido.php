@@ -1,7 +1,7 @@
 <?php
 class CRUDPedido extends Conexion
 {
-    // Listar todos los pedidos
+
     public function ListarPedido()
     {
         $arr_ped = null;
@@ -14,7 +14,6 @@ class CRUDPedido extends Conexion
         return $arr_ped;
     }
 
-    // Buscar pedido por código
     public function BuscarPedidoPorCodigo($cod_ped)
     {
         $arr_ped = null;
@@ -30,7 +29,6 @@ class CRUDPedido extends Conexion
         return $arr_ped;
     }
 
-    // Mostrar pedido por código
     public function MostrarPedidoPorCodigo($cod_ped)
     {
         $arr_ped = null;
@@ -61,7 +59,6 @@ class CRUDPedido extends Conexion
         echo json_encode($arr_ped);
     }
 
-    // Registrar un nuevo pedido
     public function RegistrarPedido(Pedido $pedido)
     {
         try {
@@ -82,7 +79,6 @@ class CRUDPedido extends Conexion
         }
     }
 
-    // Actualizar Pedido
     public function ActualizarPedido(Pedido $pedido)
     {
         try {
@@ -103,7 +99,6 @@ class CRUDPedido extends Conexion
         }
     }
 
-    // Borrar Pedido
     public function BorrarPedido($codped)
     {
         try {

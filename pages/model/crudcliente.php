@@ -3,7 +3,6 @@
 class CRUDCliente extends Conexion
 {
 
-    // Listar todos los clientes
     public function ListarCliente()
     {
         $arr_cli = null;
@@ -23,7 +22,6 @@ class CRUDCliente extends Conexion
         return $arr_cli;
     }
 
-    // Buscar cliente por código
     public function BuscarClientePorCodigo($cod_cli)
     {
         $arr_cli = null;
@@ -41,7 +39,6 @@ class CRUDCliente extends Conexion
         return $arr_cli;
     }
 
-    // Mostrar cliente por código
     public function MostrarClientePorCodigo($cod_cli)
     {
         $arr_cli = null;
@@ -75,7 +72,6 @@ class CRUDCliente extends Conexion
     }
 
 
-    // Registrar un nuevo cliente
     public function RegistrarCliente(Cliente $cliente)
     {
         try {
@@ -99,7 +95,6 @@ class CRUDCliente extends Conexion
         }
     }
 
-    // Actualizar Cliente
     public function ActualizarCliente(Cliente $cliente)
     {
         try {
@@ -123,7 +118,6 @@ class CRUDCliente extends Conexion
         }
     }
 
-    // Borrar Cliente
     public function BorrarCliente($codcli)
     {
         try {

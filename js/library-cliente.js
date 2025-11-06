@@ -14,7 +14,7 @@ $(function () {
     });
 
     // Redirigir a la página de consulta
-    $(".btn_consultar").click(function (e) {
+    $(".btn_consultar-client").click(function (e) {
         e.preventDefault();
         window.location.href = "consultar_cliente.php";
     });

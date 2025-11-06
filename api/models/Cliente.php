@@ -3,7 +3,7 @@ class Cliente {
     private $conn;
     private $table_name = "clientes";
 
-    // Properties
+    // Propiedades
     public $id_cliente;
     public $codigo_cliente;
     public $nombre;
@@ -18,7 +18,7 @@ class Cliente {
         $this->conn = $db;
     }
 
-    // Read all clients
+    // Ver todo los clientes
     public function read() {
         $query = "SELECT * FROM clientes";
         $stmt = $this->conn->prepare($query);
@@ -26,7 +26,7 @@ class Cliente {
         return $stmt;
     }
 
-    // Read single client
+    // Ver cliente unico
     public function readOne() {
         $query = "CALL sp_mostrar_cliente_por_codigo(:cod_cli)";
         $stmt = $this->conn->prepare($query);
@@ -35,12 +35,12 @@ class Cliente {
         return $stmt;
     }
 
-    // Create client
+    // Crear cliente
     public function create() {
         $query = "CALL sp_registrar_cliente(:cod_cli, :nombre, :apellido, :dni, :email, :telefono, :direccion)";
         $stmt = $this->conn->prepare($query);
         
-        // Sanitize
+        // Sanitizar
         $this->codigo_cliente = htmlspecialchars(strip_tags($this->codigo_cliente));
         $this->nombre = htmlspecialchars(strip_tags($this->nombre));
         $this->apellido = htmlspecialchars(strip_tags($this->apellido));
@@ -61,7 +61,7 @@ class Cliente {
         return $stmt->execute();
     }
 
-    // Update client
+    // Actualizar cliente
     public function update() {
         $query = "CALL sp_actualizar_cliente(:cod_cli, :nombre, :apellido, :dni, :email, :telefono, :direccion)";
         $stmt = $this->conn->prepare($query);
@@ -78,7 +78,7 @@ class Cliente {
         return $stmt->execute();
     }
 
-    // Delete client
+    // Eliminar cliente
     public function delete() {
         $query = "CALL sp_borrar_cliente(:cod_cli)";
         $stmt = $this->conn->prepare($query);

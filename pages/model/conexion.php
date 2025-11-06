@@ -12,7 +12,7 @@
                 $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
                 return $conexion;
-                //echo "BD conectada";
+
             } catch(PDOException $ex) {
                 echo "Existen errores: ".$ex->getMessage();
 

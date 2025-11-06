@@ -6,7 +6,7 @@ class CRUDInventario extends Conexion
 
         $cn = $this->Conectar();
 
-        $cad_sql = "Select * from inventario";
+        $cad_sql = "CALL sp_listar_inventario()";
 
         $snt = $cn->prepare($cad_sql);
 

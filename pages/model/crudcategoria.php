@@ -18,5 +18,5 @@
             return $arr_cat;
         }
     }
-    // Elaborado por Rojas Alonso
+
     ?>

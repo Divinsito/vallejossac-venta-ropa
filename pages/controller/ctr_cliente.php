@@ -22,7 +22,7 @@ if (isset($_POST["btn_registrar_cliente"])) {
     exit();
 }
 
-// Actualización de cliente
+// Actualizacion de cliente
 if (isset($_POST["btn_actualizar_cliente"])) {
 
     $cliente = new Cliente();
@@ -61,6 +61,6 @@ if (isset($_POST["codcli"])) {
 // Filtrar cliente
 if (isset($_POST["valor"])) {
     $valor = $_POST["valor"];
-    $crudcliente->filtrarCliente($valor); // esto debe imprimir solo <tr>...</tr>
+    $crudcliente->filtrarCliente($valor); 
     exit();
 }

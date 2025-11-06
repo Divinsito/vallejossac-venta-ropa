@@ -20,7 +20,6 @@ class Cliente {
         $this->fecha_registro = $fecha_registro;
     }
 
-    // Getters
     public function getCodigoCliente() { return $this->codigo_cliente; }
     public function getNombre() { return $this->nombre; }
     public function getApellido() { return $this->apellido; }
@@ -30,7 +29,6 @@ class Cliente {
     public function getDireccion() { return $this->direccion; }
     public function getFechaRegistro() { return $this->fecha_registro; }
 
-    // Setters
     public function setCodigoCliente($codigo_cliente) { $this->codigo_cliente = $codigo_cliente; }
     public function setNombre($nombre) { $this->nombre = $nombre; }
     public function setApellido($apellido) { $this->apellido = $apellido; }

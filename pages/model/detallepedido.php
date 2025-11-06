@@ -14,5 +14,3 @@
         private $subtotal;
         
     }
-
-    // Elaborado por Rojas Alonso

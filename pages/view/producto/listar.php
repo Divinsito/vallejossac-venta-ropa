@@ -52,8 +52,8 @@ include("../../template/header.php");
                                     <td><?= $prod->referencia?></td>
                                     <td><?= $prod->precio_costo?></td>
                                     <td><?= $prod->precio_venta?></td>
-                                    <td><?= $prod->id_categoria?></td>
-                                    <td><?= $prod->id_proveedor?></td>
+                                    <td><?= $prod->categoria?></td>
+                                    <td><?= $prod->proveedor?></td>
                                 </tr>
                             <?php
                             }

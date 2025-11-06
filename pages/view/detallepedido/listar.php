@@ -2,7 +2,6 @@
 <html lang="es">
     
     <?php
-        // Elaborado por Rojas Alonso
         $route = "../../../";
         $title = "Listado de Detalle de Pedidos";
 

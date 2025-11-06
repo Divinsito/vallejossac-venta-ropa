@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <?php 
-    // Ruta relativa desde esta página hacia la raíz del proyecto
+
     $route = "../../../"; 
     $title = "Aplicación de Ventas - Consultar Pedido";
     include("../../template/header.php");

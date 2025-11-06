@@ -1,5 +1,5 @@
 <?php
-// registrar_modal.php
+
 $route = "../../../";
 $title = "Registrar Pedido";
 include("../../template/loadclase.php");
