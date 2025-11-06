@@ -3,7 +3,7 @@
         private $server = "localhost";
         private $db = "bd_venta_ropa";
         private $user = "root";
-        private $psw = "5950163";
+        private $psw = "";
 
         public function Conectar() {
             try {

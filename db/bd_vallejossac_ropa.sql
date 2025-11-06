@@ -120,7 +120,7 @@ INSERT INTO proveedores (codigo_proveedor, nombre_proveedor, contacto, telefono,
 ('P00007', 'Elegancia SA', 'Fernando Soto', '987654327', 'fernando@elegancia.com', 'Av. Estrella 101'),
 ('P00008', 'Moda Kids', 'Valeria Ponce', '987654328', 'valeria@kids.com', 'Calle Niños 15'),
 ('P00009', 'Casual Wear', 'Diego Alvarez', '987654329', 'diego@casual.com', 'Av. Primavera 20'),
-('P00010', 'Accesorios Plus', 'Laura Castillo', '987654330', 'Calle Verano 33');
+('P00010', 'Accesorios Plus', 'Laura Castillo', '987654330', 'laura@casual.com','Calle Verano 33');
 
 -- Productos
 INSERT INTO productos (codigo_producto, nombre_producto, descripcion, referencia, precio_costo, precio_venta, id_categoria, id_proveedor) VALUES
@@ -503,8 +503,27 @@ BEGIN
     ORDER BY p.fecha_pedido DESC;
 END $$
 DELIMITER ;
+DROP PROCEDURE IF EXISTS sp_listar_detalle_pedidos;
+DELIMITER $$
+
+CREATE PROCEDURE sp_listar_detalle_pedidos()
+BEGIN
+    SELECT 
+        dp.codigo_detalle,
+        p.codigo_pedido,
+        pr.nombre_producto AS producto,
+        t.nombre_talla AS talla,
+        dp.cantidad,
+        dp.precio_unitario,
+        dp.subtotal
+    FROM detalle_pedido dp
+    INNER JOIN pedidos p ON dp.id_pedido = p.id_pedido
+    INNER JOIN productos pr ON dp.id_producto = pr.id_producto
+    LEFT JOIN tallas t ON dp.id_talla = t.id_talla;
+END $$
 
 
+DELIMITER ;
 
 
 
