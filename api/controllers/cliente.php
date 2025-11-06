@@ -12,7 +12,6 @@ $database = new Database();
 $db = $database->getConnection();
 $cliente = new Cliente($db);
 
-// GET - List all clients
 if($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['codigo'])) {
     $stmt = $cliente->read();
     $num = $stmt->rowCount();
@@ -31,7 +30,6 @@ if($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['codigo'])) {
     }
 }
 
-// GET - Get single client
 if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['codigo'])) {
     $cliente->codigo_cliente = $_GET['codigo'];
     $stmt = $cliente->readOne();
@@ -46,7 +44,6 @@ if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['codigo'])) {
     }
 }
 
-// POST - Create client
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = json_decode(file_get_contents("php://input"));
     
@@ -72,7 +69,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// PUT - Update client
 if($_SERVER['REQUEST_METHOD'] === 'PUT') {
     $data = json_decode(file_get_contents("php://input"));
     
@@ -98,7 +94,6 @@ if($_SERVER['REQUEST_METHOD'] === 'PUT') {
     }
 }
 
-// DELETE - Delete client
 if($_SERVER['REQUEST_METHOD'] === 'DELETE') {
     $data = json_decode(file_get_contents("php://input"));
     

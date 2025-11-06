@@ -12,7 +12,6 @@ $database = new Database();
 $db = $database->getConnection();
 $pedido = new Pedido($db);
 
-// GET - Listar todos los pedidos
 if($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['codigo'])) {
     $stmt = $pedido->read();
     $num = $stmt->rowCount();
@@ -31,7 +30,6 @@ if($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['codigo'])) {
     }
 }
 
-// GET - Obtener un pedido específico
 if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['codigo'])) {
     $pedido->codigo_pedido = $_GET['codigo'];
     $stmt = $pedido->readOne();
@@ -46,7 +44,6 @@ if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['codigo'])) {
     }
 }
 
-// POST - Crear pedido
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = json_decode(file_get_contents("php://input"));
     
@@ -71,7 +68,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// PUT - Actualizar pedido
 if($_SERVER['REQUEST_METHOD'] === 'PUT') {
     $data = json_decode(file_get_contents("php://input"));
     
@@ -96,7 +92,6 @@ if($_SERVER['REQUEST_METHOD'] === 'PUT') {
     }
 }
 
-// DELETE - Eliminar pedido
 if($_SERVER['REQUEST_METHOD'] === 'DELETE') {
     $data = json_decode(file_get_contents("php://input"));
     

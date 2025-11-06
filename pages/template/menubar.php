@@ -29,6 +29,11 @@
         </li>
         <li class="nav-item">
           <a class="nav-link" href="<?= $route ?>/proveedor"><i class="fas fa-shopping-basket"></i> Proveedores </a>
+        <li class="nav-item">
+          <a class="nav-link" href="<?=$route?>/pages/view/contacto/formulario.php">
+            <i class="fas fa-envelope"></i> Contacto
+          </a>
+        </li>
         </li>
       </ul>
     </div>
